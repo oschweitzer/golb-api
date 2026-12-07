@@ -1,30 +1,46 @@
 # golb-api
 
-Node.js &amp; GraphQL API for a blog application.
+Node.js & GraphQL API for a blog application.
 
 ## Dependencies
 
-- [Node.js](https://nodejs.org/en/) version 14.10.1
-- [Babel](https://babeljs.io/) for handling ES6 module syntax in Node.js
-- [Prisma](https://www.prisma.io/) for handling communication with the database (Postgres).
-- [GraphQL](https://graphql.org/) through [Apollo Server Express](https://www.apollographql.com/docs/apollo-server/v1/servers/express/)
-
-
+- [Node.js](https://nodejs.org/en/) 22.18 or later. The API runs as native ES modules, and Node strips the types of the generated Prisma client on the fly (no build step, no Babel).
+- [Prisma](https://www.prisma.io/) 7 for handling communication with the database (Postgres), through the `pg` driver adapter.
+- [GraphQL](https://graphql.org/) through [Apollo Server](https://www.apollographql.com/docs/apollo-server/) 5 and its [Express integration](https://www.apollographql.com/docs/apollo-server/api/express-middleware).
 
 ## Prerequisites
 
 - Install Node.js using [NVM](https://github.com/nvm-sh/nvm)
-- Install [Docker CE](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose
-/install/) (It is recommended to use a Linux distributions OS)
+- Install [Docker CE](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/) (It is recommended to use a Linux distributions OS)
 
 ## Usage
 
-- `npm i`
-- `docker-compose up -d`
-- `cd src/schemas/Prisma`
-- `npx prisma migrate save --experimental`
-- `npx prisma migrate up --experimental`
-- `cd ../../..`
-- `npx prisma generate --schema ./src/schemas/Prisma/schema.prisma`
-- `npm run start:dev`
-- Open http://localhost:3000/graphql and start sending GraphQL queries !
+```bash
+npm install                 # also generates the Prisma client (postinstall)
+cp .env.example .env        # database URL and JWT secret
+docker compose up -d        # start Postgres
+npm run migrate             # apply the migrations
+npm run start:dev           # start the API, restarting on changes
+```
+
+Open http://localhost:3000/graphql and start sending GraphQL queries!
+
+## Scripts
+
+| Command             | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| `npm start`         | Start the API                                         |
+| `npm run start:dev` | Start the API, restarting on changes                  |
+| `npm run generate`  | Regenerate the Prisma client after editing the schema |
+| `npm run migrate`   | Create and apply a migration (`prisma migrate dev`)   |
+| `npm run format`    | Format the code with Prettier                         |
+
+## Configuration
+
+| Variable       | Description                             | Default            |
+| -------------- | --------------------------------------- | ------------------ |
+| `DATABASE_URL` | Postgres connection string (required)   |                    |
+| `APP_SECRET`   | Secret used to sign the JSON Web Tokens | built-in dev value |
+| `HTTP_PORT`    | Port of the HTTP server                 | `3000`             |
+
+Set `APP_SECRET` to a long random value outside of local development.

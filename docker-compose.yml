@@ -2,7 +2,7 @@ version: '3.1'
 
 services:
   postgres:
-    image: postgres:12.4-alpine
+    image: postgres:17-alpine
     environment:
       PGDATA: /var/lib/postgresql/data/pgdata
       POSTGRES_DB: db

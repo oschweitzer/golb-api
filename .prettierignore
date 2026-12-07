@@ -1,0 +1,8 @@
+# Generated or machine-written
+src/generated
+src/schemas/Prisma/migrations
+package-lock.json
+
+# Not reformatted to keep the history readable
+src/schemas/GraphQL
+docker-compose.yml

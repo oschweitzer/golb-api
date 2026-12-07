@@ -1,9 +1,13 @@
 const author = async (parent, args, context) =>
-  await context.prisma.article.findOne({ where: { id: parent.id } }).author();
+  await context.prisma.article
+    .findUnique({ where: { id: parent.id } })
+    .author();
 const comments = async (parent, args, context) =>
-  await context.prisma.article.findOne({ where: id.parent.id }).comments();
+  await context.prisma.article
+    .findUnique({ where: { id: parent.id } })
+    .comments();
 const votes = async (parent, args, context) =>
-  await context.prisma.article.findOne({ where: id.parent.id }).votes();
+  await context.prisma.article.findUnique({ where: { id: parent.id } }).votes();
 
 const Article = {
   author,
