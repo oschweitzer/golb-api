@@ -38,7 +38,7 @@ const articles = async (parent, args, context) => {
 };
 
 const article = async (parent, args, context) =>
-  await context.prisma.article.findOne({ where: { id: args.id } });
+  await context.prisma.article.findUnique({ where: { id: args.id } });
 
 // -------- User ----------------------
 
@@ -56,7 +56,7 @@ const users = async (parent, args, context) => {
 };
 
 const user = async (parent, args, context) =>
-  await context.prisma.user.findOne({ where: { id: args.id } });
+  await context.prisma.user.findUnique({ where: { id: args.id } });
 
 // -------- Comment ----------------------
 
@@ -70,7 +70,7 @@ const comments = async (parent, args, context) => {
   return await findMany(where, args, context.prisma.comment, 'comments');
 };
 const comment = async (parent, args, context) =>
-  await context.prisma.comment.findOne({ where: { id: args.id } });
+  await context.prisma.comment.findUnique({ where: { id: args.id } });
 
 // -------- Vote ----------------------
 
@@ -92,7 +92,7 @@ const votes = async (parent, args, context) => {
   return await findMany(where, args, context.prisma.vote, 'votes');
 };
 const vote = async (parent, args, context) =>
-  await context.prisma.vote.findOne({ where: { id: args.id } });
+  await context.prisma.vote.findUnique({ where: { id: args.id } });
 
 const Query = {
   info,

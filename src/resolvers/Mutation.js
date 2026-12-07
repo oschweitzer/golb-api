@@ -1,5 +1,7 @@
-import { hash, compare } from 'bcryptjs';
-import { sign } from 'jsonwebtoken';
+import { compare, hash } from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+
+const { sign } = jwt;
 
 const APP_SECRET = process.env.APP_SECRET ?? 'GraphQL-is-aw3some';
 
@@ -17,7 +19,7 @@ const signup = async (parent, args, context) => {
 };
 
 const login = async (parent, args, context) => {
-  const user = await context.prisma.user.findOne({
+  const user = await context.prisma.user.findUnique({
     where: { email: args.email },
   });
   if (!user) {
@@ -38,7 +40,7 @@ const login = async (parent, args, context) => {
 };
 
 const postArticle = async (parent, args, context) => {
-  const user = await context.prisma.user.findOne({
+  const user = await context.prisma.user.findUnique({
     where: { email: args.author.email },
   });
 
@@ -71,7 +73,7 @@ const deleteArticle = async (parent, args, context) =>
   });
 
 const postComment = async (parent, args, context) => {
-  const user = await context.prisma.user.findOne({
+  const user = await context.prisma.user.findUnique({
     where: { email: args.author.email },
     select: { id: true },
   });
@@ -108,7 +110,7 @@ const deleteComment = async (parent, args, context) =>
   });
 
 const addVote = async (parent, args, context) => {
-  const user = await context.prisma.user.findOne({
+  const user = await context.prisma.user.findUnique({
     where: { email: args.user.email },
     select: {
       id: true,

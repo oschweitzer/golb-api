@@ -1,12 +1,16 @@
 {
   "name": "golb-api",
   "version": "1.0.0",
-  "description": "Node.js &amp; GraphQL API for a blog application.",
+  "description": "Node.js & GraphQL API for a blog application.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js",
-    "start:dev": "npx babel-watch index.js"
+    "postinstall": "prisma generate",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "start": "node --env-file-if-exists=.env index.js",
+    "start:dev": "node --watch --env-file-if-exists=.env index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -20,23 +24,26 @@
   },
   "homepage": "https://github.com/oschweitzer/golb-api#readme",
   "dependencies": {
-    "@prisma/client": "^2.6.2",
-    "apollo-server-express": "^2.17.0",
-    "bcryptjs": "^2.4.3",
-    "body-parser": "^1.19.0",
-    "express": "^4.17.1",
-    "graphql": "^15.3.0",
-    "jsonwebtoken": "^8.5.1"
+    "@apollo/server": "^5.5.4",
+    "@as-integrations/express5": "^1.1.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "graphql": "^16.15.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
   },
   "devDependencies": {
-    "@babel/core": "^7.11.6",
-    "@babel/preset-env": "^7.11.5",
-    "@prisma/cli": "^2.6.2",
-    "babel-cli": "^6.26.0",
-    "babel-plugin-import-graphql": "^2.7.0",
-    "babel-preset-env": "^1.7.0",
-    "babel-watch": "^7.0.0",
-    "nodemon": "^2.0.4",
-    "prettier": "^2.1.1"
+    "prettier": "^3.10.2",
+    "prisma": "^7.10.1"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
   }
 }
